@@ -140,7 +140,7 @@ impl Focusable for Clock {
 }
 
 impl Clock {
-    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+    pub fn new(window: &mut Window, cx: &mut Context<Self>, tab: Tab) -> Self {
         let look = Look::load();
         let font = gpui::font(look.font_family(&cx.text_system().all_font_names()));
         let saved_at = model::config_path();
@@ -192,7 +192,7 @@ impl Clock {
             look,
             font,
             focus_handle: cx.focus_handle(),
-            tab: Tab::default(),
+            tab,
             tab_slide: None,
             swipe: gpui::Point::default(),
             swiping: false,

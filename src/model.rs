@@ -40,6 +40,17 @@ impl Tab {
         }
     }
 
+    /// The tab named on the command line, if it is one.
+    pub fn from_name(name: &str) -> Option<Self> {
+        match name {
+            "clock" => Some(Tab::Clock),
+            "alarms" | "alarm" => Some(Tab::Alarms),
+            "timer" => Some(Tab::Timer),
+            "stopwatch" => Some(Tab::Stopwatch),
+            _ => None,
+        }
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             Tab::Clock => "Clock",

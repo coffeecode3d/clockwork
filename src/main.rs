@@ -26,9 +26,24 @@ fn main() {
         daemon::run();
         return;
     }
+    // A tab to open on, and a window covering the output, for screenshots.
+    let mut tab = model::Tab::default();
+    let mut fullscreen = false;
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--tab" => {
+                if let Some(name) = args.next() {
+                    tab = model::Tab::from_name(&name).unwrap_or_default();
+                }
+            }
+            "--fullscreen" => fullscreen = true,
+            _ => {}
+        }
+    }
     application()
         .with_assets(denial_look_gpui::Assets)
-        .run(|cx: &mut App| {
+        .run(move |cx: &mut App| {
             denial_look_gpui::zoom_app(denial_look::Surface::Window);
             cx.bind_keys([
                 KeyBinding::new("back", Back, None),
@@ -36,9 +51,14 @@ fn main() {
             ]);
             denial_look_gpui::input::bind_keys(cx);
             let bounds = Bounds::centered(None, size(px(540.), px(1100.)), cx);
+            let window_bounds = if fullscreen {
+                WindowBounds::Fullscreen(bounds)
+            } else {
+                WindowBounds::Windowed(bounds)
+            };
             let opened = cx.open_window(
                 WindowOptions {
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
+                    window_bounds: Some(window_bounds),
                     window_background: WindowBackgroundAppearance::Transparent,
                     titlebar: Some(TitlebarOptions {
                         title: Some("Clock".into()),
@@ -47,7 +67,7 @@ fn main() {
                     app_id: Some("io.github.coffeecode3d.Clockwork".into()),
                     ..Default::default()
                 },
-                |window, cx| cx.new(|cx| Clock::new(window, cx)),
+                move |window, cx| cx.new(|cx| Clock::new(window, cx, tab)),
             );
             opened.detach();
             cx.on_window_closed(|cx, _| cx.quit()).detach();

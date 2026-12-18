@@ -24,6 +24,15 @@ volume and putting it back afterwards. It also registers as a UnifiedPush
 connector with `phonewave-pushd`, so push messages for the app arrive as
 notifications; the endpoint is kept in `$XDG_CONFIG_HOME/clockwork/clock-push.json`.
 
+## Screenshots
+
+| Clock | Alarms | Timer | Stopwatch |
+|---|---|---|---|
+| ![The Clock tab](docs/screenshots/clock.png) | ![The Alarms tab](docs/screenshots/alarms.png) | ![The Timer tab](docs/screenshots/timer.png) | ![The Stopwatch tab](docs/screenshots/stopwatch.png) |
+
+The window takes `--tab clock|alarms|timer|stopwatch` and `--fullscreen`; the
+shots above use both.
+
 ## Building
 
 The UI toolkit is not on crates.io, so it comes from sibling checkouts of the
