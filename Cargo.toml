@@ -1,0 +1,24 @@
+[package]
+name = "clockwork"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+# The UI toolkit this is built on, from sibling checkouts (see README).
+denial-look = { path = "../denial-apps/libraries/denial-look" }
+denial-look-gpui = { path = "../denial-apps/libraries/denial-look-gpui" }
+gpui = { path = "../gpui/crates/gpui" }
+gpui_platform = { path = "../gpui/crates/gpui_platform", features = ["wayland"] }
+async-io = "2.6"
+futures-lite = "2.6"
+jiff = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zbus = "5.19"
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 1

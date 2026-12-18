@@ -1,0 +1,14 @@
+[Unit]
+Description=Clock alarms and UnifiedPush
+Documentation=https://github.com/coffeecode3d/clockwork
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/clockwork/clockwork --daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Clock
+Comment=Alarms, world clocks, a timer and a stopwatch
+Exec=/usr/lib/clockwork/clockwork
+Icon=io.github.coffeecode3d.Clockwork
+Terminal=false
+Categories=Utility;

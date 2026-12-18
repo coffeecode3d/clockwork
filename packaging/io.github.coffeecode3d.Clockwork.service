@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.coffeecode3d.Clockwork
+Exec=/usr/lib/clockwork/clockwork --daemon
