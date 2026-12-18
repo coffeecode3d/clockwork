@@ -221,7 +221,7 @@ impl Countdown {
     /// 0 at the start, 1 when the time is up.
     pub fn progress(&self, now: Instant) -> f32 {
         if self.length.is_zero() {
-            return 1.0;
+            return 0.0;
         }
         let left = self.remaining(now).as_secs_f32() / self.length.as_secs_f32();
         1.0 - left.clamp(0.0, 1.0)

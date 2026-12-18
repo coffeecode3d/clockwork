@@ -75,8 +75,9 @@ The launcher picks the desktop entry up from `/usr/share/applications`.
 
 ## Releases
 
-`v0.1.0` ships an aarch64 Linux build (the phone this was made on) as
-`clockwork-0.1.0-aarch64-linux.tar.gz`, with the desktop entry and icon.
+Each release ships an aarch64 Linux build (the phone this was made on) as
+`clockwork-VERSION-aarch64-linux.tar.gz`, with the desktop entry, icon and
+units.
 
 ## License
 

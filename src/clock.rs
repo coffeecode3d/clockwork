@@ -1035,7 +1035,10 @@ impl Clock {
     }
 
     fn section(&self, text: impl Into<SharedString>) -> Div {
-        div().px(px(2.)).child(chip(&self.look).child(say(text)))
+        div()
+            .px(px(2.))
+            .flex()
+            .child(chip(&self.look).child(say(text)))
     }
 
     fn empty(&self, title: &'static str, detail: &'static str) -> Div {
@@ -1267,7 +1270,7 @@ impl Clock {
             .child(
                 div()
                     .flex()
-                    .items_baseline()
+                    .items_end()
                     .gap(px(6.))
                     .child(
                         div()
@@ -1276,10 +1279,16 @@ impl Clock {
                             .font_weight(FontWeight::LIGHT)
                             .child(time),
                     )
-                    .when(!suffix.is_empty(), |row| {
-                        row.child(self.secondary(suffix.to_owned(), 20.))
-                    })
-                    .child(self.secondary(format!("{:02}", dt.second()), 24.)),
+                    .child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .items_start()
+                            .pb(px(6.))
+                            .gap(px(1.))
+                            .when(!suffix.is_empty(), |column| column.child(say(suffix)))
+                            .child(self.secondary(format!("{:02}s", dt.second()), 13.)),
+                    ),
             )
             .child(self.secondary(date, 15.))
             .child(chip(&self.look).child(say(zone)));
